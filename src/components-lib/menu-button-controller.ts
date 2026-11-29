@@ -1,4 +1,5 @@
 import type { StyleInfo } from 'lit/directives/style-map.js';
+import omit from 'lodash-es/omit.js';
 
 import type { CameraManager } from '../camera-manager/manager';
 import type { CallManager } from '../card-controller/call/manager';
@@ -687,7 +688,7 @@ export class MenuButtonController {
     return fullscreenManager?.isSupported()
       ? {
           icon: inFullscreen ? 'mdi:fullscreen-exit' : 'mdi:fullscreen',
-          ...config.menu.buttons.fullscreen,
+          ...omit(config.menu.buttons.fullscreen, 'rotate_to_landscape'),
           type: 'custom:advanced-camera-card-menu-icon',
           title: localize('config.menu.buttons.fullscreen'),
           tap_action: createGeneralAction('fullscreen'),

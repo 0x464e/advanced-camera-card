@@ -215,10 +215,19 @@ export const getMenuSectionForms = (): EditorForm[] => [
   },
   {
     basePath: ['menu', 'buttons'],
-    schema: MENU_BUTTONS.map((button) =>
-      button === 'microphone'
+    schema: MENU_BUTTONS.map((button) => {
+      if (button === 'fullscreen') {
+        return getMenuButtonSchema(button, [
+          {
+            name: 'rotate_to_landscape',
+            label: localize('config.menu.buttons.rotate_to_landscape'),
+            selector: { boolean: {} },
+          },
+        ]);
+      }
+      return button === 'microphone'
         ? getMenuButtonSchema(button, [getMicrophoneTypeSchema()])
-        : getMenuButtonSchema(button),
-    ),
+        : getMenuButtonSchema(button);
+    }),
   },
 ];

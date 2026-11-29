@@ -294,6 +294,7 @@ describe('config defaults', () => {
             enabled: true,
             permanent: false,
             priority: 50,
+            rotate_to_landscape: false,
             state_color: true,
           },
           gallery: {

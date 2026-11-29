@@ -199,6 +199,7 @@ export interface CardFoldersAPI {
 export interface CardFullscreenAPI {
   getCardElementManager(): CardElementManager;
   getConditionStateManager(): ConditionStateManager;
+  getConfigManager(): ConfigManager;
   getExpandManager(): ExpandManager;
   getMediaLoadedInfoManager(): MediaLoadedInfoManager;
   getMediaPlayerManager(): MediaPlayerManager;

@@ -589,6 +589,7 @@
         "ptz_home": "PTZ Home",
         "recordings": "Recordings",
         "reviews": "Reviews",
+        "rotate_to_landscape": "Rotate to landscape in fullscreen",
         "screenshot": "Screenshot",
         "set_review": "Set review status",
         "snapshots": "Snapshots",

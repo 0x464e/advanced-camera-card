@@ -49,7 +49,7 @@ export const menuConfigDefault = {
     expand: { ...hiddenButtonDefault },
     folders: { ...visibleButtonDefault },
     iris: { ...visibleButtonDefault },
-    fullscreen: { ...visibleButtonDefault },
+    fullscreen: { ...visibleButtonDefault, rotate_to_landscape: false },
     image: { ...hiddenButtonDefault },
     info: { ...visibleButtonDefault },
     gallery: { ...visibleButtonDefault },
@@ -105,7 +105,13 @@ export const menuConfigSchema = z
         expand: hiddenButtonSchema.default(menuConfigDefault.buttons.expand),
         folders: visibleButtonSchema.default(menuConfigDefault.buttons.folders),
         iris: visibleButtonSchema.default(menuConfigDefault.buttons.iris),
-        fullscreen: visibleButtonSchema.default(menuConfigDefault.buttons.fullscreen),
+        fullscreen: visibleButtonSchema
+          .extend({
+            rotate_to_landscape: z
+              .boolean()
+              .default(menuConfigDefault.buttons.fullscreen.rotate_to_landscape),
+          })
+          .default(menuConfigDefault.buttons.fullscreen),
         image: hiddenButtonSchema.default(menuConfigDefault.buttons.image),
         info: visibleButtonSchema.default(menuConfigDefault.buttons.info),
         gallery: visibleButtonSchema.default(menuConfigDefault.buttons.gallery),

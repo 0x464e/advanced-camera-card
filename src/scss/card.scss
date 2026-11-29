@@ -150,6 +150,22 @@ ha-card {
   @include fullscreen-no-rounded-corners;
 }
 
+@media (orientation: portrait) and (pointer: coarse) {
+  :host(:fullscreen[data-simulated-landscape]) {
+    overflow: hidden;
+  }
+
+  :host(:fullscreen[data-simulated-landscape]) #ha-card {
+    // Rotate the card's contents so its fullscreen host keeps the viewport size.
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100vh;
+    height: 100vw;
+    transform: translate(-50%, -50%) rotate(90deg);
+  }
+}
+
 /***************
  * Expanded mode
  ***************/

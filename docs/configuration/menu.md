@@ -98,6 +98,23 @@ styling.
 To change colors for every button instead of styling just one, consider setting
 [`view.theme.overrides`](view.md?id=overrides).
 
+### Additional options: `fullscreen`
+
+```yaml
+menu:
+  buttons:
+    fullscreen:
+      rotate_to_landscape: true
+```
+
+| Option                | Default | Description                                                                                                                              |
+| --------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `rotate_to_landscape` | `false` | Rotate to landscape in fullscreen. If the browser cannot lock screen orientation, the card simulates landscape on portrait touchscreens. |
+
+Simulated landscape preserves the device's screen orientation. Swipe gestures
+still follow the device's screen axes. Use the camera navigation buttons to
+switch cameras in the rotated layout.
+
 ### Additional options: `microphone`
 
 ```yaml
@@ -189,6 +206,7 @@ menu:
       inert: false
       alignment: matching
       icon: mdi:fullscreen
+      rotate_to_landscape: false
     gallery:
       priority: 50
       enabled: true
